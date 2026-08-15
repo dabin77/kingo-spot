@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="성균관대학교 서울캠퍼스 주변 카페의 최근 확인된 혼잡도를 비교하는 KINGO SPOT 데모입니다."
+    />
+    <meta name="theme-color" content="#F6F3EC" />
+    <title>KINGO SPOT | 성균관대 주변 카페 혼잡도</title>
+    <script>
+      document.documentElement.dataset.initialView = location.hash === "#cafes" ? "cafes" : "intro";
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell" id="app-shell">
+      <!-- 첫 접속 시 이 시작 화면만 표시됩니다. -->
+      <section class="app-screen intro-screen" id="intro-screen" aria-labelledby="intro-title">
+        <div class="intro-background-glow" aria-hidden="true"></div>
+        <div class="intro-background-curve" aria-hidden="true"></div>
+
+        <div class="container intro-screen-inner">
+          <div class="brand intro-logo intro-sequence intro-sequence--logo" aria-label="KINGO SPOT">
+            <span class="brand-mark" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="brand-name">KINGO <strong>SPOT</strong></span>
+          </div>
+
+          <div class="intro-content">
+            <p class="intro-guide intro-sequence intro-sequence--guide">SKKU CAFE GUIDE</p>
+            <h1 class="intro-title intro-sequence intro-sequence--title" id="intro-title" tabindex="-1">
+              지금, 자리 있는<br />카페를 찾고 있나요?
+            </h1>
+            <p class="intro-description intro-sequence intro-sequence--description">
+              성대 앞 4개 카페의 최근 확인된 혼잡도를 한눈에 비교해 보세요.
+            </p>
+
+            <button
+              class="intro-primary-button intro-sequence intro-sequence--button"
+              id="enter-cafes-button"
+              type="button"
+            >
+              <span>네, 확인할게요</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <p class="intro-demo-note intro-sequence intro-sequence--demo" role="note">
+              <span aria-hidden="true"></span>
+              현재 표시되는 혼잡도는 데모 데이터입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 시작 버튼을 누른 뒤에만 표시되는 독립적인 카페 목록 화면입니다. -->
+      <section class="app-screen cafes-screen" id="cafes-screen" aria-labelledby="cafes-title">
+        <header class="cafes-header">
+          <div class="container cafes-header-inner">
+            <button class="back-to-intro-button" id="back-to-intro-button" type="button">
+              <span aria-hidden="true">←</span>
+              <span>처음으로</span>
+            </button>
+
+            <div class="brand cafes-brand" aria-label="KINGO SPOT">
+              <span class="brand-mark" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="brand-name">KINGO <strong>SPOT</strong></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="cafes-overview">
+          <div class="container cafes-overview-inner">
+            <div>
+              <p class="section-kicker">RECENTLY CHECKED</p>
+              <h1 id="cafes-title" tabindex="-1">지금 확인된 카페</h1>
+              <p class="cafes-overview-description">성대 앞 카페의 최근 확인 상태를 비교해 보세요.</p>
+            </div>
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+          </div>
+
+          <div class="container cafes-status-note" role="note">
+            <span class="recent-status">
+              <i aria-hidden="true"></i>
+              최근 확인 정보
+            </span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span class="demo-label">DEMO</span>
+            <span>실제 현장 조사 전 데이터</span>
+          </div>
+        </div>
+
+        <section class="cafe-section cafes-list-section" aria-label="카페 목록">
+          <div class="filter-sticky">
+            <div class="container">
+              <div class="filter-bar" aria-label="혼잡도 필터">
+                <button class="filter-button active" type="button" data-filter="전체" aria-pressed="true">
+                  전체
+                </button>
+                <button class="filter-button" type="button" data-filter="여유" aria-pressed="false">
+                  <span class="filter-dot status-available" aria-hidden="true"></span>여유
+                </button>
+                <button class="filter-button" type="button" data-filter="보통" aria-pressed="false">
+                  <span class="filter-dot status-normal" aria-hidden="true"></span>보통
+                </button>
+                <button class="filter-button" type="button" data-filter="혼잡" aria-pressed="false">
+                  <span class="filter-dot status-crowded" aria-hidden="true"></span>혼잡
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="container">
+            <!-- 카페 카드는 script.js의 데이터로 이 영역에 자동 생성됩니다. -->
+            <div class="cafe-grid" id="cafe-grid"></div>
+
+            <p class="data-note">
+              현재 혼잡도는 화면 구성을 위한 데모 데이터이며 실제 현장 조사 결과가 아닙니다.
+            </p>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <p class="footer-brand">KINGO <span>SPOT</span></p>
+            <p>성균관대 학생을 위한 카페 큐레이션</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- 모바일에서는 bottom sheet, PC에서는 중앙 모달로 표시됩니다. -->
+    <div class="detail-layer" id="detail-layer" hidden>
+      <div class="detail-backdrop" data-dialog-close aria-hidden="true"></div>
+
+      <section
+        class="detail-panel"
+        id="detail-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detail-title"
+        aria-describedby="detail-description"
+        tabindex="-1"
+      >
+        <div class="sheet-drag-zone" id="sheet-drag-zone" aria-hidden="true">
+          <span class="sheet-handle"></span>
+        </div>
+
+        <div class="detail-scroll-area">
+          <header class="detail-header">
+            <div>
+              <p class="detail-kicker">KINGO CAFE DETAIL</p>
+              <span class="detail-demo-label">데모 상세 정보</span>
+            </div>
+            <button class="dialog-close-button" id="dialog-close-button" type="button" aria-label="상세 패널 닫기">
+              <span aria-hidden="true">×</span>
+            </button>
+          </header>
+
+          <div class="detail-visual" aria-hidden="true">
+            <span id="detail-cafe-number">CAFE 01</span>
+            <i></i>
+          </div>
+
+          <div class="detail-title-row">
+            <h2 id="detail-title"></h2>
+            <span class="status-badge" id="detail-status"></span>
+          </div>
+          <p class="detail-checked-time" id="detail-checked-time"></p>
+          <p class="detail-description" id="detail-description"></p>
+
+          <section class="detail-info-section" aria-labelledby="tag-heading">
+            <div class="detail-section-heading">
+              <h3 id="tag-heading">카페 분위기 태그</h3>
+              <span>현장 조사 전</span>
+            </div>
+            <div class="atmosphere-tags" id="detail-tags"></div>
+          </section>
+
+          <section class="detail-info-section" aria-labelledby="floor-heading">
+            <div class="detail-section-heading">
+              <h3 id="floor-heading">층별 혼잡도</h3>
+              <span class="floor-demo-label">혼잡도 데모</span>
+            </div>
+            <div class="floor-list" id="detail-floor-list"></div>
+          </section>
+
+          <div class="detail-update-note" role="note">
+            <span aria-hidden="true">i</span>
+            <p>주소, 운영시간, 편의시설 등 확인되지 않은 정보는 <strong>현장 조사 후 업데이트 예정</strong>입니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 필요한 안내가 있을 때 script.js의 showToast 함수로 표시합니다. -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
